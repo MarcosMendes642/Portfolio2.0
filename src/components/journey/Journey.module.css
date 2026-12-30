@@ -177,7 +177,7 @@
 .card h4, .card h5 { color: var(--ink); font-weight: 700; line-height: 1.2; }
 .card h4 { font-size: clamp(21px, 1.9cqw, 28px); letter-spacing: -.025em; }
 .organization { margin-top: 4px; }
-.card > p, .highlights, .tags, .panel > div > * { margin-top: 20px; }
+.card > p, .highlights, .tags { margin-top: 20px; }
 .highlights ul { list-style: disc; padding-left: 1.15em; margin-top: 6px; }
 .highlights li::marker { color: var(--orange); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -188,33 +188,10 @@
   padding: .4em .9em;
   width: fit-content;
 }
-.card button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  text-align: left;
-  font-size: clamp(17px, 1.5cqw, 22px);
-  cursor: pointer;
-  min-height: 44px;
-  margin-block: -10px;
-}
-.card button svg { flex: none; color: var(--ink); }
-.card button[aria-expanded=true] svg { transform: rotate(180deg); }
-.card button:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
-.panel { display: grid; grid-template-rows: 1fr; }
-.panel[inert] { grid-template-rows: 0fr; opacity: 0; }
-.panel > div { overflow: hidden; min-height: 0; }
-.certificate { display: flex; align-items: flex-start; gap: 12px; padding-block: 16px; border-top: 1px solid #e7c9ad; }
-.certificate > svg { flex: none; color: var(--orange); }
-.certificate a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink); margin: 8px; }
-.certificate a svg { width: 1em; }
 @media (prefers-reduced-motion: no-preference) {
   .case, .cap { animation: drift 3.8s ease-in-out infinite alternate; }
   .cap { animation-delay: -2s; }
-  .panel { transition: grid-template-rows .32s ease, opacity .24s; }
-  .card button svg, .card { transition: transform .24s ease; }
+  .card { transition: transform .24s ease; }
   @media (hover: hover) and (pointer: fine) {
     .card:hover { transform: translateY(-4px); }
   }

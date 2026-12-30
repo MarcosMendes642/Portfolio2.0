@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { gsap } from 'gsap'
 import styles from './Journey.module.css'
 
@@ -51,23 +50,4 @@ export function Timeline({ children }: { children: ReactNode }) {
     return () => media.revert()
   }, [])
   return <ol className={styles.timeline} ref={list}>{children}</ol>
-}
-
-export function CertificationPanel({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false)
-  const id = useId()
-  return (
-    <div className={styles.card}>
-      <h4>
-        <button type="button" aria-expanded={open} aria-controls={id}
-          onClick={() => setOpen(value => !value)}>
-          Cursos complementares e certificações
-          <ChevronDown aria-hidden />
-        </button>
-      </h4>
-      <div className={styles.panel} id={id} inert={!open}>
-        <div>{children}</div>
-      </div>
-    </div>
-  )
 }

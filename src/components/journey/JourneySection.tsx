@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { ArrowUpRight, Award, Building2, Landmark } from 'lucide-react'
+import { Building2, Landmark } from 'lucide-react'
 import { experience } from '../../data/experience'
 import { education } from '../../data/education'
-import { certifications, type Certification } from '../../data/certifications'
-import { Timeline, CertificationPanel } from './JourneyMotion'
+import { Timeline } from './JourneyMotion'
 import styles from './Journey.module.css'
 
 export function JourneyHeader() {
@@ -87,19 +86,6 @@ export function ExperienceTimeline() {
   )
 }
 
-export function CertificationCard({ item }: { item: Certification }) {
-  return (
-    <li className={styles.certificate}>
-      <Award aria-hidden />
-      <div>
-        <h5>{item.title}</h5>
-        <p>{item.issuer}{item.date && ' · ' + item.date}</p>
-        {item.credentialUrl && <a href={item.credentialUrl}>Ver credencial <ArrowUpRight aria-hidden /></a>}
-      </div>
-    </li>
-  )
-}
-
 export function EducationTimeline() {
   return (
     <div>
@@ -117,13 +103,6 @@ export function EducationTimeline() {
             <Highlights title="Principais conhecimentos" items={study.knowledge} />
           </TimelineCard>
         ))}
-        <li className={styles.entry}>
-          <CertificationPanel>
-            {certifications.length ? (
-              <ul>{certifications.map(item => <CertificationCard item={item} key={item.id} />)}</ul>
-            ) : <p>A preencher. Nenhum curso complementar ou certificado cadastrado.</p>}
-          </CertificationPanel>
-        </li>
       </Timeline>
     </div>
   )
