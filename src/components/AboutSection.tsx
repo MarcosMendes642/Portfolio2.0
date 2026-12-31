@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { Component, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { Download } from 'lucide-react'
 import styles from './AboutSection.module.css'
 
 const AboutModel = dynamic(() => import('./AboutModel'), { ssr: false })
@@ -54,8 +54,8 @@ export default function AboutSection({ resume }: { resume?: string }) {
             <div><dt>Desenvolvimento</dt><dd>Full Stack</dd></div>
             <div><dt>Tecnologia</dt><dd>Dados &amp; Software</dd></div>
           </dl>
-          {resume && <a className="pill" href={resume} target="_blank" rel="noopener">
-            Meu currículo <ArrowUpRight aria-hidden="true" />
+          {resume && <a className="pill" href={resume} download="Curriculo_Marcos_Martins.pdf">
+            Baixar currículo <Download aria-hidden="true" />
           </a>}
         </div>
       </div>
