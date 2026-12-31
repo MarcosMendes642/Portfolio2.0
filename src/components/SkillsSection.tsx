@@ -2,7 +2,7 @@ import { Braces, CodeXml, Database, PanelsTopLeft, Server, Sparkles, Wrench } fr
 import styles from './SkillsSection.module.css'
 
 const groups = [
-  { title: 'Front-end', icon: PanelsTopLeft, skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'GSAP'] },
+  { title: 'Front-end', icon: PanelsTopLeft, skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Angular', 'Tailwind CSS', 'GSAP'] },
   { title: 'Back-end', icon: Server, skills: ['Node.js', 'Python', 'APIs REST'] },
   { title: 'Bancos de dados', icon: Database, skills: ['MySQL', 'PostgreSQL'] },
   { title: 'Ferramentas e IA', icon: Wrench, skills: ['GitHub', 'Inteligência artificial'] },
